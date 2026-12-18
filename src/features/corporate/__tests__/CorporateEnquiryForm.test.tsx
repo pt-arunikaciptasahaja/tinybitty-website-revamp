@@ -76,7 +76,7 @@ describe("CorporateEnquiryForm", () => {
       target: { value: "starter-gift-box" },
     });
     fireEvent.change(screen.getByLabelText("Estimated quantity"), { target: { value: "0" } });
-    fireEvent.change(screen.getByLabelText("Desired date"), { target: { value: "2026-08-01" } });
+    fireEvent.change(screen.getByLabelText("Desired date"), { target: { value: futureDate() } });
     fireEvent.submit(screen.getByRole("button", { name: "Continue to WhatsApp" }).closest("form")!);
 
     expect(screen.getByRole("alert")).toHaveTextContent("Please review the highlighted fields.");
@@ -131,7 +131,7 @@ describe("CorporateEnquiryForm", () => {
       target: { value: "starter-gift-box" },
     });
     fireEvent.change(screen.getByLabelText("Estimated quantity"), { target: { value: "500" } });
-    fireEvent.change(screen.getByLabelText("Desired date"), { target: { value: "2026-08-01" } });
+    fireEvent.change(screen.getByLabelText("Desired date"), { target: { value: futureDate() } });
     fireEvent.change(screen.getByLabelText("Customization request"), {
       target: { value: "Ribbon" },
     });
@@ -183,3 +183,9 @@ describe("CorporateEnquiryForm", () => {
     expect(screen.getByLabelText("Estimated quantity")).toHaveAttribute("inputMode", "numeric");
   });
 });
+
+function futureDate(daysFromNow = 30): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysFromNow);
+  return date.toISOString().slice(0, 10);
+}

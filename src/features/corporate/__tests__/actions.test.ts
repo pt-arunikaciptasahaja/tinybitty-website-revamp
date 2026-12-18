@@ -81,7 +81,7 @@ function makeFormData(overrides: Record<string, string> = {}): FormData {
     phone: "081112010160",
     packageSlug: "starter-gift-box",
     estimatedQuantity: "24",
-    desiredDate: "2026-08-01",
+    desiredDate: futureDate(),
     customization: "Ribbon",
     notes: "For event guests",
     website: "",
@@ -93,4 +93,10 @@ function makeFormData(overrides: Record<string, string> = {}): FormData {
   });
 
   return formData;
+}
+
+function futureDate(daysFromNow = 30): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysFromNow);
+  return date.toISOString().slice(0, 10);
 }
