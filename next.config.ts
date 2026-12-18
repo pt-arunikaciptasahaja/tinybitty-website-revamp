@@ -38,10 +38,13 @@ const nextConfig: NextConfig = {
         destination: "/corporate-gifts",
         permanent: true,
       },
+    ];
+  },
+  async rewrites() {
+    return [
       {
         source: "/order",
-        destination: "/cart",
-        permanent: true,
+        destination: "/order.html",
       },
     ];
   },
